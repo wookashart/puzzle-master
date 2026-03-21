@@ -1,0 +1,37 @@
+---
+description: UI components, HUD, Konva stage, and visual design for Puzzle Master
+globs: src/components/**/*,src/app/**/*,src/styles/**/*
+alwaysApply: false
+---
+
+# UI, HUD, and visuals
+
+## HUD (in-game)
+
+- **Stopwatch:** elapsed time since start, format `MM:SS`.
+- **Piece counter:** `placed / total`.
+- **Mini preview:** small thumbnail (e.g. corner); **click** opens full-screen image modal (close via backdrop or ✕).
+- **Give up:** opens confirm dialog (“progress will be lost”); confirm returns to start; cancel stays in game.
+
+## Design tokens
+
+- Use CSS variables from `src/styles/globals.css`, including:
+  - Backgrounds: `--bg-app`, `--bg-surface`, `--bg-game`
+  - Accent: `--accent` / `--accent-hover`, snap glow `--success-glow`
+  - Text: `--text-primary`, `--text-muted`
+  - Danger: `--danger` (destructive actions)
+- **Typography:** `Bitcount Grid Single` (Google Fonts) with `monospace` fallback; scale type with `clamp()` for 1080p → 4K.
+
+## Layout and motion
+
+- Target **large displays and 4K TVs:** roomy controls, readable type. Canvas/Konva: respect `devicePixelRatio` for crisp rendering.
+- Subtle board background on `--bg-game` (dot/grid)—avoid noisy gradients.
+- Buttons: small hover scale/glow is fine; keep motion tasteful and accessible.
+
+## react-konva
+
+- `PuzzleBoard` owns the Konva `Stage`/`Layer`; pieces are draggable `Group`/`Image` (or equivalent) with snap logic delegated to hooks/lib—not inline magic numbers scattered across JSX.
+
+## Win screen
+
+- Show completion time, completed image, primary actions (e.g. play again). Fires confetti/celebration consistent with `canvas-confetti`. Clear persisted save when the run ends (win or give up), per product rules.

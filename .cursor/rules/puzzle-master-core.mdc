@@ -1,0 +1,39 @@
+---
+description: Puzzle Master — product context, stack, tooling, and repo conventions
+alwaysApply: true
+---
+
+# Puzzle Master — core
+
+## Product
+
+- Browser jigsaw for the whole family (large screens / TV-friendly). Flow: start → image → difficulty → play → win.
+- **No backend, no registration.** User images stay in the browser (memory / session); nothing is uploaded to a server.
+- **UI copy in English.**
+
+## Stack (verify `package.json` before changing)
+
+- Next.js (App Router), React, TypeScript `strict`, import alias `@/*` → `src/*`.
+- Puzzle rendering: `react-konva` + `konva`; win effects: `canvas-confetti`.
+- Lint: ESLint extends `next/core-web-vitals` (`.eslintrc.json`). Format: Prettier (`prettier.config.js`).
+
+## Styling
+
+- Global styles and design tokens live in `src/styles/globals.css` (CSS custom properties). There are no `*.module.css` files in this repo—follow the existing global-CSS pattern unless you introduce modules deliberately.
+
+## Structure (anchor files)
+
+- App routes: `src/app/`.
+- UI: `src/components/{ui,puzzle,hud,screens}/`.
+- Logic: `src/hooks/`, `src/lib/{puzzle,image}/`.
+- Data: `src/data/puzzles.ts`, `src/data/difficulties.ts`.
+- Types: `src/types/index.ts`.
+
+## Documentation
+
+- When you change the stack, architecture, user-facing behavior, Node/version expectations, or run/build/deploy commands, **update `README.md` in the same change** so it stays the setup source of truth.
+
+## Code quality
+
+- Before finishing a task: re-read for correctness, edge cases, and accidental side effects.
+- Prefer simple, readable code; one clear responsibility per function/component; avoid unnecessary abstraction and duplicated logic.

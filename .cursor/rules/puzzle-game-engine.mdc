@@ -1,0 +1,37 @@
+---
+description: Puzzle logic, persistence, and image data for Puzzle Master
+globs: src/lib/**/*,src/hooks/**/*,src/types/**/*,src/data/**/*
+alwaysApply: false
+---
+
+# Game engine and data
+
+## Difficulty
+
+- Levels and grids are defined in `src/data/difficulties.ts` (easy 5×5 … expert ~31×32). Grid aims for roughly square pieces for any image orientation.
+
+## Mechanics
+
+- **Scatter:** pieces start in a chaotic random layout on the board (no sorted tray).
+- **Drag:** Konva drag; dragged piece moves to top. **Snap only on release** (`onDragEnd`), not while dragging—no target hint during drag.
+- **Snap tolerance:** ~15–20% of a piece size—implemented via a ratio constant in `src/lib/puzzle/snap.ts` (e.g. `SNAP_TOLERANCE_RATIO`).
+- After a successful snap: brief accent feedback (`#4ade80`), piece **locked** and no longer draggable.
+- **Win:** when placed count equals total pieces → win UI + celebration.
+
+## Piece shapes (jigsaw tabs)
+
+- Edge styles (tab/blank) must come from **seeded randomness** per session: `shapeSeed` on `GameConfig`, stable for save/resume. Do not ship a single fixed global shape set.
+
+## Images
+
+- Built-in puzzles: files under `public/puzzles/`, metadata in `src/data/puzzles.ts` (`id`, `title`, `category`, `orientation`, dimensions as needed).
+- User images: `FileReader` / `fetch` → `ObjectURL` only; rescale client-side before slicing.
+
+## Persistence
+
+- Autosave key: `puzzle-master:saved-game`. `SavedGame` holds config (including `shapeSeed`), piece positions, elapsed time, `savedAt`.
+- **User `ObjectURL` games cannot survive a full reload** the same way as built-in images—do not pretend to persist user image blobs in `localStorage`.
+
+## Tests
+
+- `package.json` defines `vitest` and `playwright`; add or extend **unit tests** for pure puzzle math (`grid`, `snap`, `shuffler`, `slicer`) and **E2E** for main flows when behavior changes.
